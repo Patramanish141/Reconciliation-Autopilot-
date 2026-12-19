@@ -134,6 +134,37 @@
             </div>
         </div>
 
+        <!-- Open risk by discrepancy type -->
+        {% if risk_by_type %}
+        <div class="card" style="animation-delay:.08s;">
+            <h2>
+                <span class="icon-badge" style="background:var(--rzp-amber-light, #fff4e0); color:var(--rzp-amber);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </span>
+                Open Risk by Type
+            </h2>
+            <table class="risk-table">
+                <thead>
+                    <tr><th>Discrepancy type</th><th class="num">Pending</th><th class="num">Amount at risk</th></tr>
+                </thead>
+                <tbody>
+                {% for row in risk_by_type %}
+                    <tr>
+                        <td>{{ row.flag_type }}</td>
+                        <td class="num">{{ row.flag_count }}</td>
+                        {# amount_known_count == 0 means every flag in this group carries a
+                           NULL amount, so the 0 total means "unknown", not "no money". #}
+                        <td class="num {% if row.amount_known_count == 0 %}amount-unknown{% endif %}"
+                            {% if row.amount_known_count == 0 %}title="These flags carry no quantifiable amount, so the exposure is unknown rather than zero."{% endif %}>
+                            {{ row.total_paise | rupees(row.amount_known_count > 0) }}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
         <!-- Matched transactions -->
         <div class="card matched-section" style="animation-delay:.1s;">
             <h2>

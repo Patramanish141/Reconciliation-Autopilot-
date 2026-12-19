@@ -276,6 +276,33 @@
             font-size: 0.95em;
         }
 
+        .risk-table { width: 100%; border-collapse: collapse; }
+        .risk-table th, .risk-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--rzp-border, #e8edf3);
+            text-align: left;
+        }
+        .risk-table thead th {
+            font-size: 0.78em;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #7a8798;
+            font-weight: 600;
+        }
+        .risk-table tbody tr:last-child td { border-bottom: none; }
+        .risk-table .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .risk-table tbody .num { font-weight: 700; color: var(--rzp-navy); }
+        /* An unknown amount must not read as a confident zero. */
+        .risk-table .amount-unknown {
+            color: #95a5a6;
+            font-weight: 500;
+            cursor: help;
+        }
+
         .ai-text {
             background: linear-gradient(135deg, var(--rzp-blue-light), #f2fbff);
             padding: 14px 16px;

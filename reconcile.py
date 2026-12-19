@@ -67,6 +67,7 @@ def run_reconciliation(transactions_file=None, settlements_file=None, orders_fil
                 'id': _flag_id('ORPHAN_ORDER', order_id),
                 'type': 'ORPHAN_ORDER',
                 'order_id': order_id,
+                'amount_paise': order_amount,
                 'message': f"Order {order_id} ({inr(order_amount)}) has no corresponding Razorpay payment."
             })
             continue
@@ -81,9 +82,14 @@ def run_reconciliation(transactions_file=None, settlements_file=None, orders_fil
                 'type': 'PAYMENT_NOT_SETTLED',
                 'order_id': order_id,
                 'transaction_id': tx_id,
+                'amount_paise': tx_amount,
                 'message': f"Payment {tx_id} for order {order_id} ({inr(tx_amount)}) was captured but not found in any settlement."
             })
         elif len(matching_settlements) > 1:
+            # No 'amount_paise': the exposure here is whatever was over-credited,
+            # and settlement_amount is the whole BATCH total rather than this
+            # payment's share of it, so there is no honest figure to report.
+            # Deliberately absent (NULL) rather than a misleading number or 0.
             results['flags'].append({
                 'id': _flag_id('DUPLICATE_SETTLEMENT', order_id, tx_id),
                 'type': 'DUPLICATE_SETTLEMENT',
@@ -100,6 +106,9 @@ def run_reconciliation(transactions_file=None, settlements_file=None, orders_fil
                     'type': 'AMOUNT_MISMATCH',
                     'order_id': order_id,
                     'transaction_id': tx_id,
+                    # The money at risk is the DIFFERENCE, not the gross payment -
+                    # the bulk of the payment did settle correctly.
+                    'amount_paise': tx_amount - settlement_amount,
                     'message': f"Payment {tx_id} was {inr(tx_amount)} but settled as {inr(settlement_amount)}. Difference: {inr(tx_amount - settlement_amount)} (fee or error)."
                 })
             else:
@@ -116,12 +125,16 @@ def run_reconciliation(transactions_file=None, settlements_file=None, orders_fil
                 'type': 'PAYMENT_WITHOUT_ORDER',
                 'order_id': tx.get('order_id'),
                 'transaction_id': tx['id'],
+                'amount_paise': tx['amount'],
                 'message': f"Payment {tx['id']} ({inr(tx['amount'])}) has no matching order record from merchant."
             })
 
     known_tx_ids = set(transactions_by_id.keys())
     for s in settlement_transactions:
         if s['transaction_id'] not in known_tx_ids:
+            # No 'amount_paise': the referenced transaction is unknown, so its
+            # amount is genuinely unknowable from the data we have. Deliberately
+            # absent (NULL) rather than a misleading number or 0.
             results['flags'].append({
                 'id': _flag_id('UNKNOWN_SETTLEMENT_TRANSACTION', s['settlement_id'], s['transaction_id']),
                 'type': 'UNKNOWN_SETTLEMENT_TRANSACTION',

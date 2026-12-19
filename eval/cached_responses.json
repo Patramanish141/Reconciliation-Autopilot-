@@ -1,0 +1,10 @@
+{
+  "_comment": "A small set of REAL gpt-5-mini responses recorded from a live run of fuzzy_match._openai_reasoning, keyed by 'order_id|payment_id'. run_eval.py replays these by default so re-running the eval is free and deterministic and never requires an OPENAI_API_KEY. Any pair not listed here falls back to the app's own built-in template sentence (the same fallback fuzzy_match.py uses when OpenAI itself fails) - never a fabricated 'as if from AI' string.",
+
+  "ORD-1001|pay_A1001": "Order ORD-1001 and payment pay_A1001 share the exact amount and email and were captured on the same day, so this is very likely the same purchase - just confirm no other order from this customer was placed that day before linking them.",
+  "ORD-1006|pay_A1006": "The amount matches exactly and the email is the same account once case is ignored, captured a day apart - almost certainly the same order, but double-check the customer didn't place two similar orders back to back.",
+  "ORD-3001|pay_C3001": "The payment is 100 paise higher than the order total with a matching email on the same day, consistent with a small rounding or fee adjustment rather than a different transaction - verify the fee schedule before confirming.",
+  "ORD-3105|pay_C3005": "Amount, email, and date all line up even though the order reference on the payment has a typo - this looks like the same transaction, so confirm by checking the customer's order history for a duplicate.",
+  "ORD-3007|pay_C3007": "Amount is within 1% and the email matches one day later, which is consistent with the same order settling with a small rounding difference - confirm there isn't a second, unrelated order from this customer around the same date.",
+  "ORD-3008|pay_C3008": "The payment amount matches this order exactly down to the paise, which is unlikely to be a coincidence even three days later and without an email on file - verify by checking whether this customer has any other open orders of the same amount."
+}

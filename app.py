@@ -15,6 +15,24 @@ app = Flask(__name__)
 app.config['UPLOAD_FOLDER'] = config.UPLOAD_FOLDER
 app.secret_key = config.SECRET_KEY
 
+UNKNOWN_AMOUNT_DISPLAY = "—"
+
+
+@app.template_filter('rupees')
+def format_rupees(paise, amount_known=True):
+    """
+    Render paise as rupees, or an em-dash when the amount is genuinely unknown.
+
+    DUPLICATE_SETTLEMENT and UNKNOWN_SETTLEMENT_TRANSACTION flags carry no
+    amount at all (see reconcile.py), so they store NULL. Rendering that as
+    "₹0.00" would tell a merchant an unquantified discrepancy is worth nothing,
+    which is a materially different - and wrong - claim than "we don't know".
+    Display-only: nothing here changes what is stored or summed.
+    """
+    if paise is None or not amount_known:
+        return UNKNOWN_AMOUNT_DISPLAY
+    return f"₹{paise / 100:,.2f}"
+
 
 @app.before_request
 def _ensure_sid():
@@ -43,6 +61,25 @@ def _active_credentials():
 def _connected_key_id():
     account = _connected_account()
     return accounts.mask_key_id(account['key_id']) if account else None
+
+
+def _open_risk_by_type():
+    """
+    Pending flags grouped by discrepancy type for the dashboard breakdown.
+
+    Best-effort: the dashboard is the point of this app, so a reporting query
+    failing must not take the whole page down with it.
+    """
+    try:
+        import db
+        import persistence
+        import queries
+        with db.session_scope() as db_session:
+            merchant = persistence.resolve_merchant(db_session, session['sid'])
+            return queries.open_risk_by_flag_type(db_session, merchant.id)
+    except Exception as e:
+        print(f"[app] open_risk_by_flag_type failed: {e}")
+        return None
 
 
 def _build_report(orders_file, transactions_file=None, settlements_file=None):
@@ -138,6 +175,7 @@ def reconcile_dashboard():
     return render_template(
         'reconcile.html', report=report, error=state['error'],
         razorpay_status=state['razorpay_status'], connected_key_id=_connected_key_id(),
+        risk_by_type=_open_risk_by_type() if report else None,
     )
 
 

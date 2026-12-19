@@ -30,6 +30,21 @@ FLAG_STATUS_FILE = os.path.join(DATA_DIR, "flag_status.json")
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+# --- Database ---
+# Credentials live ONLY in the environment - never in this file, never in git.
+# Example: postgresql+psycopg2://recon_user:secret@localhost:5432/reconciliation
+#
+# Falls back to a local SQLite file when DATABASE_URL is unset so `python app.py`
+# still works on a fresh clone with no Postgres running. Production must set
+# DATABASE_URL explicitly; DATABASE_URL_IS_FALLBACK lets callers warn about it.
+DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL_IS_FALLBACK = DATABASE_URL is None
+if DATABASE_URL_IS_FALLBACK:
+    DATABASE_URL = "sqlite:///" + os.path.abspath(os.path.join(DATA_DIR, "reconciliation.db"))
+
+# Echo every statement to stdout - useful when explaining query behaviour.
+DATABASE_ECHO = os.getenv("DATABASE_ECHO", "false").lower() == "true"
+
 # --- OpenAI settings ---
 # Switched from Gemini's free tier, which hit both a per-minute AND a 20-per-day
 # hard cap - unworkable for iterating on a demo. Paid OpenAI credit has much

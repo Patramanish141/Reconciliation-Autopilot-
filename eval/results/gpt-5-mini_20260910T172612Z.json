@@ -1,0 +1,322 @@
+{
+  "prompt_version": "gpt-5-mini",
+  "live": false,
+  "timestamp": "20260910T172612Z",
+  "metrics": {
+    "true_positive": 15,
+    "false_positive": 3,
+    "true_negative": 14,
+    "false_negative": 2,
+    "precision": 0.8333,
+    "recall": 0.8824,
+    "f1": 0.8571
+  },
+  "rows": [
+    {
+      "id": "case_001",
+      "order_id": "ORD-1001",
+      "payment_id": "pay_A1001",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 1.0,
+      "reason": "exact amount, exact email, same day"
+    },
+    {
+      "id": "case_002",
+      "order_id": "ORD-1002",
+      "payment_id": "pay_A1002",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.9,
+      "reason": "exact amount, exact email, 2 days apart (settlement export lag)"
+    },
+    {
+      "id": "case_003",
+      "order_id": "ORD-1003",
+      "payment_id": "pay_A1003",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.9,
+      "reason": "exact amount, exact email, exactly 3 days apart (upper edge of tolerance window)"
+    },
+    {
+      "id": "case_004",
+      "order_id": "ORD-1004",
+      "payment_id": "pay_A1004",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.7,
+      "reason": "exact amount, same day, guest checkout so no email on either side"
+    },
+    {
+      "id": "case_005",
+      "order_id": "ORD-1005",
+      "payment_id": "pay_A1005",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 1.0,
+      "reason": "exact amount, exact email, same timestamp"
+    },
+    {
+      "id": "case_006",
+      "order_id": "ORD-1006",
+      "payment_id": "pay_A1006",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 1.0,
+      "reason": "exact amount, email matches after case-folding, 1 day apart"
+    },
+    {
+      "id": "case_007",
+      "order_id": "ORD-1007",
+      "payment_id": "pay_A1007",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 1.0,
+      "reason": "exact amount, exact email, exactly 1 day apart (inclusive boundary of same-day bucket)"
+    },
+    {
+      "id": "case_008",
+      "order_id": "ORD-1008",
+      "payment_id": "pay_A1008",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 1.0,
+      "reason": "exact amount, exact email once whitespace is stripped, same day"
+    },
+    {
+      "id": "case_009",
+      "order_id": "ORD-1009",
+      "payment_id": "pay_A1009",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.8,
+      "reason": "exact amount and email carry it even though 5 days apart is outside the date-proximity window"
+    },
+    {
+      "id": "case_010",
+      "order_id": "ORD-2001",
+      "payment_id": "pay_B2001",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "different amount, different email, weeks apart - unrelated transactions"
+    },
+    {
+      "id": "case_011",
+      "order_id": "ORD-2002",
+      "payment_id": "pay_B2002",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "amount off by over 20 percent, different email, over a month apart"
+    },
+    {
+      "id": "case_012",
+      "order_id": "ORD-2003",
+      "payment_id": "pay_B2003",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "payment is half the order amount with no other corroborating signal"
+    },
+    {
+      "id": "case_013",
+      "order_id": "ORD-2004",
+      "payment_id": "pay_B2004",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "amount off by 1.25 percent (outside the 1 percent rounding tolerance), different email, 10 days apart"
+    },
+    {
+      "id": "case_014",
+      "order_id": "ORD-2005",
+      "payment_id": "pay_B2005",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "amount very different, two months apart, different customers entirely"
+    },
+    {
+      "id": "case_015",
+      "order_id": "ORD-2006",
+      "payment_id": "pay_B2006",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.3,
+      "reason": "amount off by roughly a quarter percent would normally be within tolerance, but combined with no email and 10 days apart there is too little else to go on"
+    },
+    {
+      "id": "case_016",
+      "order_id": "ORD-2007",
+      "payment_id": "pay_B2007",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.3,
+      "reason": "same email but payment is 10x the order amount and 3 months later, clearly a different, larger purchase by the same repeat customer"
+    },
+    {
+      "id": "case_017",
+      "order_id": "ORD-2008",
+      "payment_id": "pay_B2008",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "amount very different, different email, just outside the 3-day window"
+    },
+    {
+      "id": "case_018",
+      "order_id": "ORD-2009",
+      "payment_id": "pay_B2009",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "amount is a clean multiple by coincidence, but everything else disagrees"
+    },
+    {
+      "id": "case_019",
+      "order_id": "ORD-3001",
+      "payment_id": "pay_C3001",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.8,
+      "reason": "payment settled 100 paise (0.1 percent) higher than the order total, likely a rounding or fee adjustment, still the same transaction"
+    },
+    {
+      "id": "case_020",
+      "order_id": "ORD-3002",
+      "payment_id": "pay_C3002",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.5,
+      "reason": "payment is exactly 1 percent higher than order amount, same customer same day, reasonable to treat as the same transaction despite the fee landing right on the tolerance boundary"
+    },
+    {
+      "id": "case_021",
+      "order_id": "ORD-3003",
+      "payment_id": "pay_C3003",
+      "true_label": "no_match",
+      "predicted_label": "match",
+      "confidence": 0.5,
+      "reason": "payment only covers 60 percent of the order total, this is a partial payment or installment toward the order, not a full reconciling match, even though same email plus same day alone are enough to clear the matcher's 0.5 threshold"
+    },
+    {
+      "id": "case_022",
+      "order_id": "ORD-3004",
+      "payment_id": "pay_C3004",
+      "true_label": "no_match",
+      "predicted_label": "match",
+      "confidence": 0.5,
+      "reason": "Rs 500 is a common round amount, an exact amount match alone is enough to clear the 0.5 threshold, but different email and over two months apart make this a coincidence, not the same transaction"
+    },
+    {
+      "id": "case_023",
+      "order_id": "ORD-3105",
+      "payment_id": "pay_C3005",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 1.0,
+      "reason": "payment's order reference is a typo of the real order ID (ORD-3105 vs ORD-31O5), but amount, email, and date all line up, genuinely the same transaction"
+    },
+    {
+      "id": "case_024",
+      "order_id": "ORD-3106",
+      "payment_id": "pay_C3006",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "order IDs look almost identical (ORD-3106 vs ORD-3106R) but amount, email, and date all disagree, sequential or related order numbers from different customers, not the same transaction"
+    },
+    {
+      "id": "case_025",
+      "order_id": "ORD-3007",
+      "payment_id": "pay_C3007",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.8,
+      "reason": "amount within 1 percent, same email, exactly 1 day apart, tests the same-day bucket's inclusive upper edge"
+    },
+    {
+      "id": "case_026",
+      "order_id": "ORD-3008",
+      "payment_id": "pay_C3008",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.6,
+      "reason": "amount is an exact, unusually specific match (not a round number) and lands exactly on the 3-day tolerance boundary, specific enough amount to be confident despite no email"
+    },
+    {
+      "id": "case_027",
+      "order_id": "ORD-3009",
+      "payment_id": "pay_C3009",
+      "true_label": "match",
+      "predicted_label": "match",
+      "confidence": 0.5,
+      "reason": "amount is an exact, unusually specific figure, strong enough evidence on its own even 3.2 days later, just past the date-proximity window"
+    },
+    {
+      "id": "case_028",
+      "order_id": "ORD-3010",
+      "payment_id": "pay_C3010",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.4,
+      "reason": "same customer email, but payment amount is drastically smaller, likely a different, smaller purchase by the same repeat customer, not this order"
+    },
+    {
+      "id": "case_029",
+      "order_id": "ORD-3011",
+      "payment_id": "pay_C3011",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.3,
+      "reason": "amount within 1 percent but no email confirmation and 4 days apart, too little corroborating evidence to call it the same transaction"
+    },
+    {
+      "id": "case_030",
+      "order_id": "ORD-3012",
+      "payment_id": "pay_C3012",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.1,
+      "reason": "amount off by 1.5 percent, an email typo prevents credit, only 2 days apart, three weak non-corroborating signals, not enough to be confident"
+    },
+    {
+      "id": "case_031",
+      "order_id": "ORD-3013",
+      "payment_id": "pay_C3013",
+      "true_label": "match",
+      "predicted_label": "no_match",
+      "confidence": 0.1,
+      "reason": "confirmed via support ticket that this is the same order, the merchant export dropped the email on this payment, and the amount is 1.26 percent higher due to an undocumented gateway fee, so none of the three signals fire strongly enough to clear the 0.5 threshold on their own"
+    },
+    {
+      "id": "case_032",
+      "order_id": "ORD-3014",
+      "payment_id": "pay_C3014",
+      "true_label": "match",
+      "predicted_label": "no_match",
+      "confidence": 0.2,
+      "reason": "same-day payment for this order confirmed manually, but the amount is 1.78 percent higher (a delivery surcharge not reflected in the order record) and the payment has no email on file, so amount and email both miss and only the date-proximity signal fires"
+    },
+    {
+      "id": "case_033",
+      "order_id": "ORD-3015",
+      "payment_id": "pay_C3015",
+      "true_label": "no_match",
+      "predicted_label": "no_match",
+      "confidence": 0.0,
+      "reason": "order IDs are sequential (ORD-3015 vs ORD-3016) purely because they were placed back-to-back, but amount, email, and timing all disagree, different customers entirely"
+    },
+    {
+      "id": "case_034",
+      "order_id": "ORD-3016",
+      "payment_id": "pay_C3016",
+      "true_label": "no_match",
+      "predicted_label": "match",
+      "confidence": 0.5,
+      "reason": "payment is only about two-thirds of the order total (partial refund already netted out before capture), same email and day are not enough to call this a full reconciling match"
+    }
+  ]
+}
